@@ -1,0 +1,7 @@
+.env
+venv
+/data/
+profile.yaml
+requirements.txt
+main.py
+etl_migration.py
