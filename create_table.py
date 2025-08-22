@@ -14,7 +14,6 @@ CSV_FOLDER_PATH = r"C:\Users\Hp\Downloads\archive\data"
 
 
 def sanitize_identifier(identifier):
-    # Basic sanitization: remove spaces, force lowercase, replace dashes with underscores
     return identifier.strip().replace(" ", "_").replace("-", "_").lower()
 
 
@@ -42,19 +41,18 @@ def create_tables_from_csv():
                 header = next(reader)
                 columns = [sanitize_identifier(col) for col in header]
 
-            # Build CREATE TABLE statement (all columns as TEXT)
-            columns_sql = ", ".join([f'"{col}" TEXT' for col in columns])
+                    columns_sql = ", ".join([f'"{col}" TEXT' for col in columns])
             create_table_sql = (
                 f'CREATE TABLE IF NOT EXISTS "{table_name}" ({columns_sql});'
             )
 
-            try:
-                cur.execute(create_table_sql)
-                conn.commit()
-                logging.info(f"Table '{table_name}' created or already exists.")
-            except Exception as e:
-                logging.error(f"Failed to create table {table_name}: {e}")
-                conn.rollback()
+            # try:
+            #     cur.execute(create_table_sql)
+            #     conn.commit()
+            #     logging.info(f"Table '{table_name}' created or already exists.")
+            # except Exception as e:
+            #     logging.error(f"Failed to create table {table_name}: {e}")
+            #     conn.rollback()
 
     except psycopg2.DatabaseError as e:
         logging.critical(f"Database connection failed. Aborting script. Error: {e}")
@@ -67,7 +65,5 @@ def create_tables_from_csv():
             conn.close()
         logging.info("Database connection closed.")
         logging.info("Script finished.")
-
-
 if __name__ == "__main__":
     create_tables_from_csv()
